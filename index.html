@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unbiased AI — Ensuring Fairness & Detecting Bias in Automated Decisions</title>
+    <meta name="description" content="Upload datasets, detect bias, compute fairness metrics, apply mitigation, and generate audit reports — all in the browser.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="ambient-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar scrolled" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" id="logo-home">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="url(#logoGrad)" stroke-width="2.5"/><path d="M10 16 L16 10 L22 16 L16 22Z" fill="url(#logoGrad)" opacity="0.6"/><circle cx="16" cy="16" r="4" fill="url(#logoGrad)"/><defs><linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#a855f7"/></linearGradient></defs></svg>
+                </div>
+                <span>Unbiased<span class="accent">AI</span></span>
+            </a>
+            <div class="nav-links" id="nav-links">
+                <a href="#" class="nav-link active" data-view="landing">Home</a>
+                <a href="#" class="nav-link" data-view="tool">Audit Tool</a>
+                <a href="#" class="nav-link" data-view="history">History</a>
+            </div>
+            <div class="nav-right">
+                <button class="icon-btn" id="keyboard-shortcuts-btn" title="Keyboard Shortcuts (?)">
+                    <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M3 5a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V5zm3 1a1 1 0 000 2h.01a1 1 0 000-2H6zm3 0a1 1 0 000 2h.01a1 1 0 000-2H9zm3 0a1 1 0 000 2h.01a1 1 0 000-2H12zm-6 3a1 1 0 000 2h.01a1 1 0 000-2H6zm6 0a1 1 0 000 2h.01a1 1 0 000-2H12zm-3 0a1 1 0 000 2h4a1 1 0 000-2H9z" clip-rule="evenodd"/></svg>
+                </button>
+                <button class="icon-btn" id="help-toggle-btn" title="Toggle Help Tooltips">
+                    <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"/></svg>
+                </button>
+                <button class="nav-cta" id="nav-cta-btn" data-view="tool">Launch Audit Tool</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ══════════ VIEW: LANDING ══════════ -->
+    <div id="view-landing" class="view active">
+        <header class="hero">
+            <div class="hero-content">
+                <div class="hero-badge"><span class="badge-dot"></span><span>100% Client-Side — Your Data Never Leaves</span></div>
+                <h1 class="hero-title">Ensuring <span class="gradient-text">Fairness</span> &amp;<br>Detecting <span class="gradient-text-alt">Bias</span> in<br>Automated Decisions</h1>
+                <p class="hero-subtitle">Upload your dataset, auto-detect sensitive attributes, compute 7 fairness metrics, apply debiasing, explore thresholds interactively, and download compliance reports — all in your browser.</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" data-view="tool"><span>Launch Audit Tool</span><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <button class="btn btn-secondary" id="hero-sample-btn"><span>Try Sample Dataset</span></button>
+                </div>
+                <div class="hero-trust">
+                    <div class="trust-item"><svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span>Zero data upload</span></div>
+                    <div class="trust-item"><svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><span>7 fairness metrics</span></div>
+                    <div class="trust-item"><svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg><span>3 debiasing methods</span></div>
+                </div>
+            </div>
+            <div class="hero-visual"><div class="neural-network"><canvas id="nn-canvas"></canvas></div></div>
+        </header>
+        <section class="features">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-tag">How It Works</span>
+                    <h2 class="section-title">Four Steps to <span class="gradient-text">Fair AI</span></h2>
+                </div>
+                <div class="steps-grid">
+                    <div class="step-card feature-card visible"><div class="step-num">01</div><div class="feature-icon" style="--icon-color:#6366f1;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Upload & Profile</h3><p>Drag & drop CSV or use samples. See instant data profiling with distributions, missing values, and class balance.</p></div>
+                    <div class="step-card feature-card visible"><div class="step-num">02</div><div class="feature-icon" style="--icon-color:#a855f7;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Smart Configure</h3><p>Columns are auto-detected. Review suggestions, adjust if needed, and run analysis with one click.</p></div>
+                    <div class="step-card feature-card visible"><div class="step-num">03</div><div class="feature-icon" style="--icon-color:#ec4899;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg></div><h3>Deep Analysis</h3><p>7 metrics, radar chart, per-group breakdowns, confusion matrices, model performance, and threshold explorer.</p></div>
+                    <div class="step-card feature-card visible"><div class="step-num">04</div><div class="feature-icon" style="--icon-color:#14b8a6;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Mitigate & Export</h3><p>Apply debiasing, compare before/after, download audit reports, export mitigated datasets and metrics.</p></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ══════════ VIEW: AUDIT TOOL ══════════ -->
+    <div id="view-tool" class="view">
+        <div class="tool-container">
+            <!-- Wizard -->
+            <div class="wizard-steps" id="wizard-steps">
+                <button class="wizard-step active" data-step="upload"><span class="ws-num">1</span><span class="ws-label">Upload</span></button>
+                <div class="wizard-connector"></div>
+                <button class="wizard-step" data-step="configure"><span class="ws-num">2</span><span class="ws-label">Configure</span></button>
+                <div class="wizard-connector"></div>
+                <button class="wizard-step" data-step="analyze"><span class="ws-num">3</span><span class="ws-label">Analyze</span></button>
+                <div class="wizard-connector"></div>
+                <button class="wizard-step" data-step="mitigate"><span class="ws-num">4</span><span class="ws-label">Mitigate</span></button>
+            </div>
+
+            <!-- STEP 1: UPLOAD -->
+            <div class="tool-step active" id="step-upload">
+                <div class="step-header"><h2>Upload Your <span class="gradient-text">Dataset</span></h2><p>Upload a CSV with model predictions, true outcomes, and demographic columns.</p></div>
+                <div class="upload-area" id="upload-area">
+                    <div class="upload-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 32V12m0 0l-8 8m8-8l8 8" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 32v4a4 4 0 01-4 4H12a4 4 0 01-4-4v-4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                    <h3>Drag & Drop your CSV here</h3>
+                    <p>or click to browse · Max 50MB · CSV only · 100% local</p>
+                    <input type="file" id="file-input" accept=".csv" hidden>
+                </div>
+                <div class="upload-status hidden" id="upload-status">
+                    <div class="status-icon success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                    <div class="status-details"><h4 id="file-name">dataset.csv</h4><span id="file-meta">1,200 rows × 8 columns</span></div>
+                    <button class="btn btn-ghost btn-sm" id="remove-file-btn">Remove</button>
+                </div>
+
+                <!-- Data Quality Warnings -->
+                <div class="quality-warnings hidden" id="quality-warnings"></div>
+
+                <!-- Data Profiling (shown after upload) -->
+                <div class="profiling-section hidden" id="profiling-section">
+                    <h3 class="subsection-title">📊 Data Profile</h3>
+                    <div class="profile-stats" id="profile-stats"></div>
+                    <div class="profile-columns" id="profile-columns"></div>
+                </div>
+
+                <div class="sample-datasets">
+                    <h4>Or try a sample dataset:</h4>
+                    <div class="sample-grid">
+                        <button class="sample-card" data-sample="lending"><span class="sample-icon">🏦</span><span class="sample-name">Lending Decisions</span><span class="sample-desc">Loan approvals with gender & race bias</span><span class="sample-size">2,000 rows · 9 columns</span></button>
+                        <button class="sample-card" data-sample="hiring"><span class="sample-icon">💼</span><span class="sample-name">Hiring Pipeline</span><span class="sample-desc">Resume screening with age & gender bias</span><span class="sample-size">1,500 rows · 8 columns</span></button>
+                        <button class="sample-card" data-sample="healthcare"><span class="sample-icon">🏥</span><span class="sample-name">Healthcare Risk</span><span class="sample-desc">Patient risk scores with race & income bias</span><span class="sample-size">3,000 rows · 8 columns</span></button>
+                    </div>
+                </div>
+                <div class="step-nav"><div></div><button class="btn btn-primary" id="upload-next-btn" disabled>Continue to Configure →</button></div>
+            </div>
+
+            <!-- STEP 2: CONFIGURE -->
+            <div class="tool-step" id="step-configure">
+                <div class="step-header"><h2>Configure <span class="gradient-text-alt">Columns</span></h2><p>We auto-detected your columns. Review and adjust if needed.</p></div>
+                <div class="auto-detect-banner hidden" id="auto-detect-banner">
+                    <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18"><path d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z"/></svg>
+                    <span>Columns auto-detected based on column names and data patterns. <strong id="detect-count">5/5</strong> fields configured.</span>
+                </div>
+                <div class="config-layout">
+                    <div class="config-panel">
+                        <div class="config-group">
+                            <label class="config-label"><span class="label-text">Actual Outcome Column <span class="help-tip" data-tip="The ground-truth label column (e.g. approved, default, hired). Should be binary or categorical.">?</span></span></label>
+                            <select id="col-outcome" class="config-select"><option value="">— Select —</option></select>
+                        </div>
+                        <div class="config-group">
+                            <label class="config-label"><span class="label-text">Prediction Column <span class="help-tip" data-tip="The model's predicted outcome. Must have the same value set as the outcome column.">?</span></span></label>
+                            <select id="col-prediction" class="config-select"><option value="">— Select —</option></select>
+                        </div>
+                        <div class="config-group">
+                            <label class="config-label"><span class="label-text">Sensitive Attribute <span class="help-tip" data-tip="The protected characteristic you want to test for bias (e.g. gender, race, age_group).">?</span></span></label>
+                            <select id="col-sensitive" class="config-select"><option value="">— Select —</option></select>
+                        </div>
+                        <div class="config-group">
+                            <label class="config-label"><span class="label-text">Privileged Group <span class="help-tip" data-tip="The value that represents the historically advantaged group.">?</span></span></label>
+                            <select id="col-privileged" class="config-select"><option value="">— First select sensitive —</option></select>
+                        </div>
+                        <div class="config-group">
+                            <label class="config-label"><span class="label-text">Favorable Outcome <span class="help-tip" data-tip="The outcome value that represents a positive result (e.g. 1, Approved, Hired).">?</span></span></label>
+                            <select id="col-favorable" class="config-select"><option value="">— First select outcome —</option></select>
+                        </div>
+                        <div class="config-actions">
+                            <button class="btn btn-ghost" id="config-back-btn">← Back</button>
+                            <button class="btn btn-primary" id="run-analysis-btn" disabled>Run Analysis →</button>
+                        </div>
+                    </div>
+                    <div class="data-preview-panel">
+                        <div class="preview-header">
+                            <h3>Data Preview</h3>
+                            <div class="preview-controls">
+                                <input type="text" class="search-input" id="table-search" placeholder="Search rows…">
+                                <span class="preview-meta" id="preview-meta"></span>
+                            </div>
+                        </div>
+                        <div class="table-wrapper" id="table-wrapper"><table id="data-table"><thead></thead><tbody></tbody></table></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 3: ANALYZE -->
+            <div class="tool-step" id="step-analyze">
+                <div class="step-header"><h2>Bias <span class="gradient-text">Analysis</span></h2><p id="analyze-subtitle"></p></div>
+
+                <!-- Loading overlay -->
+                <div class="loading-overlay" id="loading-overlay">
+                    <div class="loader-ring"></div>
+                    <span>Computing fairness metrics…</span>
+                </div>
+
+                <!-- Verdict -->
+                <div class="verdict-bar" id="verdict-bar">
+                    <div class="verdict-icon"><span id="verdict-emoji">⏳</span></div>
+                    <div class="verdict-details"><h3 id="verdict-title">Analyzing…</h3><p id="verdict-desc"></p></div>
+                    <div class="verdict-score"><span class="score-value" id="overall-score">—</span><span class="score-label">Fairness Score</span></div>
+                </div>
+
+                <!-- Analysis tabs -->
+                <div class="analysis-tabs">
+                    <button class="atab active" data-tab="metrics">📊 Metrics</button>
+                    <button class="atab" data-tab="groups">👥 Groups</button>
+                    <button class="atab" data-tab="performance">🎯 Performance</button>
+                    <button class="atab" data-tab="recommendations">💡 Recommendations</button>
+                    <button class="atab" data-tab="explorer">🎚️ Threshold</button>
+                    <button class="atab" data-tab="correlations">🔗 Correlations</button>
+                    <button class="atab" data-tab="multiattr">🔀 Multi-Attribute</button>
+                </div>
+
+                <!-- TAB: Metrics -->
+                <div class="atab-content active" id="tab-metrics">
+                    <div class="metrics-dual">
+                        <div class="metrics-results-grid" id="metrics-results-grid"></div>
+                        <div class="radar-panel">
+                            <h3 class="subsection-title">Fairness Radar</h3>
+                            <div class="radar-box"><canvas id="chart-radar"></canvas></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB: Groups -->
+                <div class="atab-content" id="tab-groups">
+                    <div class="breakdown-grid" id="breakdown-grid"></div>
+                    <div class="charts-row">
+                        <div class="chart-panel"><h3 class="subsection-title">Outcome Distribution</h3><div class="chart-box"><canvas id="chart-distribution"></canvas></div></div>
+                        <div class="chart-panel"><h3 class="subsection-title">Confusion Matrices</h3><div class="chart-box"><canvas id="chart-confusion"></canvas></div></div>
+                    </div>
+                </div>
+
+                <!-- TAB: Model Performance -->
+                <div class="atab-content" id="tab-performance">
+                    <div class="perf-grid" id="perf-grid"></div>
+                    <div class="perf-detail">
+                        <div class="chart-panel"><h3 class="subsection-title">Per-Group Performance</h3><div class="chart-box"><canvas id="chart-perf"></canvas></div></div>
+                    </div>
+                </div>
+
+                <!-- TAB: Threshold Explorer -->
+                <div class="atab-content" id="tab-explorer">
+                    <div class="explorer-section">
+                        <p class="explorer-desc">This simulates adjusting the decision threshold. Drag the slider to see how different thresholds affect fairness and accuracy trade-offs.</p>
+                        <div class="explorer-controls">
+                            <label class="slider-label"><span>Decision Threshold</span><span class="slider-value" id="threshold-val">50%</span></label>
+                            <input type="range" id="threshold-slider" class="slider" min="10" max="90" value="50">
+                        </div>
+                        <div class="explorer-grid" id="explorer-grid"></div>
+                        <div class="chart-panel"><h3 class="subsection-title">Threshold Impact Curve</h3><div class="chart-box chart-box-lg"><canvas id="chart-threshold"></canvas></div></div>
+                    </div>
+                </div>
+
+                <!-- TAB: Correlations -->
+                <div class="atab-content" id="tab-correlations">
+                    <p class="explorer-desc">Detects potential proxy variables — features highly correlated with the sensitive attribute that could introduce indirect bias.</p>
+                    <div class="correlation-grid" id="correlation-grid"></div>
+                </div>
+
+                <!-- TAB: Recommendations -->
+                <div class="atab-content" id="tab-recommendations">
+                    <div class="reco-grid" id="reco-grid"></div>
+                </div>
+
+                <!-- TAB: Multi-Attribute Analysis -->
+                <div class="atab-content" id="tab-multiattr">
+                    <p class="explorer-desc">Analyze bias across multiple sensitive attributes simultaneously. Select additional attributes to compare.</p>
+                    <div class="multiattr-controls" id="multiattr-controls"></div>
+                    <button class="btn btn-primary" id="run-multiattr-btn" style="margin:16px 0">Run Multi-Attribute Analysis</button>
+                    <div class="multiattr-results" id="multiattr-results"></div>
+                </div>
+
+                <div class="step-nav">
+                    <button class="btn btn-ghost" id="analyze-back-btn">← Reconfigure</button>
+                    <div style="display:flex;gap:10px">
+                        <button class="btn btn-secondary" id="copy-metrics-btn">📋 Copy Metrics</button>
+                        <button class="btn btn-primary" id="goto-mitigate-btn">Mitigate & Export →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 4: MITIGATE -->
+            <div class="tool-step" id="step-mitigate">
+                <div class="step-header"><h2>Mitigate <span class="gradient-text-alt">Bias</span> & Export</h2><p>Apply debiasing, compare results, download reports and datasets.</p></div>
+                <div class="mitigate-layout">
+                    <div class="mitigate-panel">
+                        <h3 class="subsection-title">Mitigation Strategy</h3>
+                        <div class="mitigation-options">
+                            <label class="mitigation-option"><input type="radio" name="mitigation" value="none" checked><div class="mo-content"><span class="mo-name">No Mitigation (Baseline)</span><span class="mo-desc">Original predictions for comparison.</span></div></label>
+                            <label class="mitigation-option"><input type="radio" name="mitigation" value="reweighting"><div class="mo-content"><span class="mo-name">Re-weighting</span><span class="mo-desc">Equalize favorable outcome rates across groups via sample weight adjustments.</span></div></label>
+                            <label class="mitigation-option"><input type="radio" name="mitigation" value="threshold"><div class="mo-content"><span class="mo-name">Group-Specific Thresholds</span><span class="mo-desc">Find per-group decision thresholds for equalized odds.</span></div></label>
+                            <label class="mitigation-option"><input type="radio" name="mitigation" value="reject-option"><div class="mo-content"><span class="mo-name">Reject Option Classification</span><span class="mo-desc">Re-classify uncertain boundary predictions for fairness.</span></div></label>
+                        </div>
+                        <button class="btn btn-primary btn-full" id="apply-mitigation-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" stroke-linecap="round" stroke-linejoin="round"/></svg>Apply Mitigation</button>
+                        <button class="btn btn-secondary btn-full" id="compare-all-btn" style="margin-top:8px">⚡ Quick Compare All 3</button>
+                    </div>
+                    <div class="mitigate-results-panel">
+                        <h3 class="subsection-title">Before vs. After</h3>
+                        <div class="comparison-table-wrapper"><table class="comparison-table" id="comparison-table"><thead><tr><th>Metric</th><th>Before</th><th>After</th><th>Δ Change</th></tr></thead><tbody id="comparison-body"><tr><td colspan="4" class="empty-state">Select a strategy and click Apply.</td></tr></tbody></table></div>
+                        <div class="chart-panel" style="margin-top:16px;"><h3 class="subsection-title">Comparison Chart</h3><div class="chart-box"><canvas id="chart-mitigated"></canvas></div></div>
+                    </div>
+                </div>
+                <div class="report-section">
+                    <h3 class="subsection-title">📋 Export & Download</h3>
+                    <p class="report-desc">Download compliance-ready reports, raw metrics, or the mitigated dataset.</p>
+                    <div class="report-actions">
+                        <button class="btn btn-primary btn-lg" id="download-report-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17" stroke-linecap="round" stroke-linejoin="round"/></svg>HTML Audit Report</button>
+                        <button class="btn btn-secondary btn-lg" id="download-csv-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke-linecap="round" stroke-linejoin="round"/><polyline points="14,2 14,8 20,8"/></svg>Metrics CSV</button>
+                        <button class="btn btn-secondary btn-lg" id="download-mitigated-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17" stroke-linecap="round" stroke-linejoin="round"/></svg>Mitigated Dataset</button>
+                        <button class="btn btn-ghost btn-lg" id="save-history-btn">💾 Save to History</button>
+                    </div>
+                </div>
+                <div class="step-nav">
+                    <button class="btn btn-ghost" id="mitigate-back-btn">← Back to Analysis</button>
+                    <button class="btn btn-primary" id="new-audit-btn" data-view="tool">Start New Audit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════ VIEW: HISTORY ══════════ -->
+    <div id="view-history" class="view">
+        <div class="tool-container">
+            <div class="step-header"><h2>Audit <span class="gradient-text">History</span></h2><p>Previously saved audits stored in your browser.</p></div>
+            <div id="history-list" class="history-list">
+                <div class="empty-state-large"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" width="64" height="64"><path d="M24 44c11.046 0 20-8.954 20-20S35.046 4 24 4 4 12.954 4 24s8.954 20 20 20z"/><path d="M24 12v12l8 4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>No saved audits</h3><p>Complete an audit and save it here.</p><button class="btn btn-primary" data-view="tool">Launch Audit Tool</button></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer"><div class="section-container"><div class="footer-bottom"><span>© 2026 UnbiasedAI — 100% client-side. No data is ever uploaded or transmitted.</span></div></div></footer>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Tooltip -->
+    <div id="tooltip" class="global-tooltip hidden"></div>
+
+    <!-- Onboarding Tour Overlay -->
+    <div class="tour-overlay hidden" id="tour-overlay">
+        <div class="tour-card" id="tour-card">
+            <div class="tour-step-indicator" id="tour-indicator"></div>
+            <h3 id="tour-title"></h3>
+            <p id="tour-body"></p>
+            <div class="tour-actions">
+                <button class="btn btn-ghost btn-sm" id="tour-skip">Skip Tour</button>
+                <button class="btn btn-primary btn-sm" id="tour-next">Next →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Keyboard Shortcuts Dialog -->
+    <div class="modal-overlay hidden" id="shortcuts-modal">
+        <div class="modal-card">
+            <div class="modal-header"><h3>⌨️ Keyboard Shortcuts</h3><button class="modal-close" id="shortcuts-close">✕</button></div>
+            <div class="modal-body">
+                <div class="shortcut-row"><kbd>1</kbd><span>Go to Upload step</span></div>
+                <div class="shortcut-row"><kbd>2</kbd><span>Go to Configure step</span></div>
+                <div class="shortcut-row"><kbd>3</kbd><span>Go to Analysis step</span></div>
+                <div class="shortcut-row"><kbd>4</kbd><span>Go to Mitigate step</span></div>
+                <div class="shortcut-row"><kbd>H</kbd><span>Home / Landing page</span></div>
+                <div class="shortcut-row"><kbd>R</kbd><span>Run analysis</span></div>
+                <div class="shortcut-row"><kbd>N</kbd><span>New audit</span></div>
+                <div class="shortcut-row"><kbd>?</kbd><span>Show shortcuts</span></div>
+                <div class="shortcut-row"><kbd>Esc</kbd><span>Close dialogs</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Compare Results Modal -->
+    <div class="modal-overlay hidden" id="compare-modal">
+        <div class="modal-card modal-wide">
+            <div class="modal-header"><h3>⚡ Quick Compare — All 3 Mitigation Strategies</h3><button class="modal-close" id="compare-close">✕</button></div>
+            <div class="modal-body" id="compare-modal-body"></div>
+        </div>
+    </div>
+
+    <script src="sample-data.js"></script>
+    <script src="bias-engine.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
